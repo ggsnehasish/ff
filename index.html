@@ -141,9 +141,115 @@ body{
 .month-summary .summary-line{color:#d4d5d9}
 .toast{background:#f2f2f3;color:#101115}
 
+/* ADMIN LOGIN */
+#loginScreen{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:grid;
+  place-items:center;
+  padding:20px;
+  background:
+    radial-gradient(ellipse at top,#343943,transparent 55%),
+    #08090c;
+}
+.login-card{
+  width:min(420px,100%);
+  padding:38px;
+  border:1px solid #373b45;
+  border-radius:25px;
+  background:linear-gradient(145deg,#20232b,#101116);
+  box-shadow:0 25px 80px #0009;
+  text-align:center;
+  animation:screenIn .7s ease both;
+}
+.login-icon{
+  width:65px;
+  height:65px;
+  display:grid;
+  place-items:center;
+  margin:0 auto 22px;
+  border-radius:20px;
+  background:#343943;
+  font-size:29px;
+}
+.login-card h1{
+  color:#fff;
+  font-size:29px;
+  margin-bottom:9px;
+}
+.login-card p{
+  color:#a5a7af;
+  font-size:12px;
+  line-height:1.7;
+}
+.login-input{
+  width:100%;
+  padding:15px;
+  margin-top:17px;
+  border:1px solid #414550;
+  border-radius:12px;
+  outline:none;
+  background:#0c0e13;
+  color:white;
+  font-size:14px;
+}
+.login-input:focus{
+  border-color:#fff;
+}
+.login-button{
+  width:100%;
+  padding:15px;
+  margin-top:13px;
+  border:0;
+  border-radius:12px;
+  background:#fff;
+  color:#111;
+  font-weight:700;
+  cursor:pointer;
+}
+.login-error{
+  color:#ff8585!important;
+  margin-top:13px;
+  min-height:18px;
+}
+.login-footer{
+  margin-top:25px;
+  color:#777d88;
+  font-size:10px;
+  letter-spacing:1px;
+}
+
 </style>
 </head>
 <body>
+ 
+<section id="loginScreen">
+  <div class="login-card">
+    <div class="login-icon">🔐</div>
+
+    <h1>Restricted Access</h1>
+    <p>Enter your administrator password to continue.</p>
+
+    <input
+      type="password"
+      id="adminPassword"
+      class="login-input"
+      placeholder="Enter password..."
+      autocomplete="current-password"
+    >
+
+    <button class="login-button" id="loginButton">
+      UNLOCK ACCESS →
+    </button>
+
+    <p class="login-error" id="loginError"></p>
+
+    <div class="login-footer">
+      LIFE TRACKER · ADMIN PORTAL
+    </div>
+  </div>
+</section>
 <div class="app">
 <header class="topbar">
  <div class="brand"><div class="brandmark">✿</div><div><div class="brandname">Life Tracker</div><div class="brandtag">your life, in rhythm</div></div></div>
