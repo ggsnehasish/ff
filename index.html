@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090a0d">
+<meta name="description" content="A personalized weekly routine and study progress tracker.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Life Tracker — Your Routine Space</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--bg:#f1f1f1;--surface:#fff;--ink:#171717;--muted:#777;--line:#e4e4e4;--purple:#171717;--purple2:#777;--lav:#ededed;--pink:#e8e8e8;--peach:#f1f1f1;--mint:#e9e9e9;--yellow:#f4f4f4;--shadow:0 18px 50px rgba(0,0,0,.08);--radius:22px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}
+.app{max-width:1240px;margin:auto;padding:25px 28px 55px}.hidden{display:none!important}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}.brand{display:flex;align-items:center;gap:11px}.brandmark{width:42px;height:42px;border-radius:15px;background:linear-gradient(145deg,#111,#777 58%,#f5f5f5);color:#fff;display:grid;place-items:center;font-size:23px}.brandname{font:600 22px 'Playfair Display',serif;letter-spacing:-.5px}.brandtag{font-size:10px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}.top-right{display:flex;align-items:center;gap:10px}.user-chip{background:#fff;border:1px solid var(--line);border-radius:30px;padding:8px 13px;font-size:12px;color:#71647e}
+.btn{border:0;border-radius:13px;padding:12px 17px;background:linear-gradient(115deg,#080808,#555 58%,#999);color:#fff;font-weight:600;box-shadow:0 7px 18px #00000024;transition:.2s}.btn:hover{transform:translateY(-1px);filter:brightness(1.04)}.btn.light{background:#fff;color:var(--purple);border:1px solid var(--line);box-shadow:none}.btn.small{padding:9px 12px;font-size:12px;border-radius:11px}
+.welcome{min-height:calc(100vh - 130px);display:grid;place-items:center}.welcome-card{width:min(760px,100%);background:#fff;border:1px solid var(--line);border-radius:34px;box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr}.welcome-copy{padding:55px 48px}.eyebrow{font-size:10px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;color:var(--purple)}h1,h2,h3,p{margin-top:0}.welcome h1{font:600 clamp(34px,5vw,49px)/1.12 'Playfair Display',serif;letter-spacing:-1.3px;margin:15px 0}.welcome p{color:var(--muted);line-height:1.8;font-size:14px}.name-label{font-size:11px;font-weight:700;color:#766d80;display:block;margin:27px 0 8px}.name-input{width:100%;border:1px solid var(--line);border-radius:14px;padding:15px;background:#fff;color:#111!important;-webkit-text-fill-color:#111!important;caret-color:#111;font-size:14px;font-weight:500;outline-color:var(--purple)}.name-input::placeholder{color:#999!important;-webkit-text-fill-color:#999!important;opacity:1}.name-input:focus{color:#111!important;-webkit-text-fill-color:#111!important;background:#fff}.welcome .btn{margin-top:13px;width:100%;padding:15px}.welcome-art{background:linear-gradient(145deg,#050505 0%,#3c3c3c 48%,#f0f0f0 100%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.art-orb{width:230px;height:230px;border-radius:50%;background:linear-gradient(145deg,#fff,#d8d8d8 55%,#777);display:grid;place-items:center;font-size:105px;box-shadow:0 20px 50px #00000030}.spark{position:absolute;color:#9a85b7;font-size:24px}.spark.one{top:20%;left:20%}.spark.two{right:18%;top:27%;font-size:17px}.spark.three{bottom:20%;left:18%;font-size:19px}
+.page-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:8px 0 24px}.page-heading h1{font:600 clamp(28px,4vw,39px) 'Playfair Display',serif;margin:7px 0}.page-heading p{color:var(--muted);font-size:13px;margin:0}.step-pill{font-size:11px;background:#fff;border:1px solid var(--line);padding:9px 13px;border-radius:30px;color:var(--purple)}
+.builder-layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:18px;align-items:start}.builder-main{display:grid;gap:15px}.day-card,.side-card,.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.day-card{padding:18px 20px}.day-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.day-title{display:flex;align-items:center;gap:10px;font-weight:700}.day-icon{width:34px;height:34px;border-radius:12px;background:var(--lav);display:grid;place-items:center}.day-sub{font-size:11px;color:var(--muted)}.slot-rows{display:grid;gap:9px}.slot-row{display:grid;grid-template-columns:1fr 1fr minmax(140px,1.4fr) 34px;gap:8px;align-items:center}.slot-row input{min-width:0;width:100%;border:1px solid #d8d8d8;border-radius:10px;padding:10px;background:#fff;font-size:12px;color:#111!important;-webkit-text-fill-color:#111!important;caret-color:#111;outline-color:#777}.slot-row input::placeholder{color:#888!important;-webkit-text-fill-color:#888!important;opacity:1}.slot-row input[type=time]{font-variant-numeric:tabular-nums}.remove-slot{width:32px;height:32px;border:0;background:var(--pink);color:#b36d88;border-radius:10px;font-size:18px}.add-slot{margin-top:10px;border:1px dashed #cfc1df;background:#fbf9fe;color:var(--purple);padding:9px 13px;border-radius:10px;font-size:11px;font-weight:600}.builder-side{position:sticky;top:18px;display:grid;gap:14px}.side-card{padding:19px}.side-card h3{font:600 18px 'Playfair Display',serif;margin:0 0 8px}.side-card p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}.mini-days{display:flex;gap:5px;margin:14px 0}.mini-days span{flex:1;text-align:center;background:var(--lav);color:var(--purple);padding:8px 0;border-radius:9px;font-size:10px;font-weight:700}.tip{background:var(--mint);border-radius:15px;padding:14px;color:#444;font-size:11px;line-height:1.6}.builder-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px}.back-link{border:0;background:transparent;color:var(--muted);font-size:12px}
+.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.8fr);gap:18px;align-items:start}.main-column,.right-column{display:grid;gap:17px}.main-column>.panel,.right-column>.panel{animation:popIn 1.2s both}.main-column>.panel:nth-child(2){animation-delay:.07s}.main-column>.panel:nth-child(3){animation-delay:.14s}.right-column>.panel:nth-child(2){animation-delay:.08s}.right-column>.panel:nth-child(3){animation-delay:.16s}.panel{padding:21px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}.panel-head h2{font:600 20px 'Playfair Display',serif;margin:0}.subtle{color:var(--muted);font-size:11px}.progress-cards{display:grid;grid-template-columns:1fr 1fr;gap:13px}.progress-card{border-radius:18px;padding:17px;background:linear-gradient(120deg,#ededed,#fafafa);display:flex;align-items:center;gap:15px}.progress-card.month{background:linear-gradient(120deg,#d8d8d8,#f7f7f7)}.ring{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(#171717 var(--progress,0%),#ffffffb5 0);position:relative}.month .ring{background:conic-gradient(#777 var(--progress,0%),#ffffffb5 0)}.ring:before{content:"";position:absolute;inset:7px;background:#f0eafa;border-radius:50%}.month .ring:before{background:var(--peach)}.ring strong{z-index:1;font-size:17px}.progress-copy span{display:block;font-size:11px;color:#796d89}.progress-copy b{display:block;font:600 20px 'Playfair Display',serif;margin-top:3px}.progress-copy small{font-size:10px;color:var(--muted)}
+.week-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.week-day{border:1px solid var(--line);border-radius:13px;padding:11px 5px;text-align:center;background:#fff}.week-day.active{background:var(--lav);border-color:#d8cbe8}.week-day b{display:block;font-size:11px}.week-day span{display:block;font-size:10px;color:var(--muted);margin-top:6px}.week-day i{display:block;width:6px;height:6px;border-radius:50%;background:#555;margin:7px auto 0}
+.task-list{display:grid;gap:9px}.task{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#fff;transition:.15s}.task.done{background:#f3f3f3;border-color:#dedede}.task-check{width:21px;height:21px;border:1.5px solid #cfc4d9;border-radius:7px;appearance:none;display:grid;place-items:center;flex:none;cursor:pointer}.task-check:checked{background:#222;border-color:#222}.task-check:checked:after{content:"✓";color:#fff;font-size:14px;font-weight:700}.task-info{flex:1;min-width:0}.task-info b{display:block;font-size:12px;font-weight:600}.task.done .task-info b{text-decoration:line-through;color:#777}.task-info small{font-size:10px;color:var(--muted)}.task-tag{font-size:9px;background:var(--lav);color:var(--purple);padding:5px 7px;border-radius:7px}
+.date-controls{display:flex;align-items:center;gap:8px}.date-controls button{border:1px solid var(--line);background:#fff;border-radius:9px;width:29px;height:29px;color:var(--purple)}.date-controls strong{font-size:12px;min-width:100px;text-align:center}.empty-state{text-align:center;padding:27px 10px;color:var(--muted);font-size:12px}.empty-state span{display:block;font-size:27px;margin-bottom:7px}.month-summary{display:grid;gap:10px}.summary-line{display:flex;justify-content:space-between;font-size:11px}.bar{height:7px;background:#f0ebf4;border-radius:20px;overflow:hidden}.bar i{height:100%;display:block;background:linear-gradient(90deg,#111,#888);border-radius:20px}.month .bar i{background:linear-gradient(90deg,#444,#aaa)}.settings-row{display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:8px 0}.settings-row button{border:0;background:transparent;color:#a06c84;font-size:11px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#342d3e;color:#fff;padding:11px 17px;border-radius:30px;font-size:12px;opacity:0;transition:.2s;pointer-events:none;z-index:10}.toast.show{opacity:1}
+
+/* Life Tracker motion system */
+@keyframes screenIn{from{opacity:0;transform:translateY(18px) scale(.992);filter:blur(3px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes floatSoft{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-13px) rotate(2deg)}}
+@keyframes orbGlow{0%,100%{box-shadow:0 20px 50px #00000030,0 0 0 0 #ffffff00}50%{box-shadow:0 25px 65px #00000042,0 0 0 12px #ffffff16}}
+@keyframes sparkle{0%,100%{opacity:.45;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(18deg)}}
+@keyframes shimmer{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+@keyframes popIn{0%{opacity:0;transform:translateY(12px) scale(.96)}70%{opacity:1;transform:translateY(-2px) scale(1.01)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes checkPop{0%{transform:scale(.65)}65%{transform:scale(1.22)}100%{transform:scale(1)}}
+@keyframes ringReveal{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes softPulse{0%,100%{box-shadow:0 0 0 0 #11111100}50%{box-shadow:0 0 0 5px #1111110d}}
+.welcome-card{animation:screenIn 1.8s cubic-bezier(.2,.75,.25,1) both}
+.art-orb{animation:floatSoft 10s ease-in-out infinite,orbGlow 8s ease-in-out infinite}
+.spark{animation:sparkle 6.5s ease-in-out infinite}
+.spark.two{animation-delay:.7s}.spark.three{animation-delay:1.35s}
+.btn{background-size:200% 200%;transition:transform .55s ease,box-shadow .55s ease,background-position 1.2s ease}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 25px #0000002b;background-position:100% 50%}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #777;outline-offset:3px}
+.day-card,.side-card,.panel{transition:transform .6s ease,box-shadow .6s ease,border-color .6s ease}
+.day-card:hover,.side-card:hover,.panel:hover{box-shadow:0 22px 58px rgba(0,0,0,.10);border-color:#d4d4d4}
+#builderScreen:not(.hidden),#dashboardScreen:not(.hidden){animation:screenIn .55s cubic-bezier(.2,.75,.25,1) both}
+#dayBuilder .day-card{animation:popIn 1.1s both}
+#dayBuilder .day-card:nth-child(2){animation-delay:.05s}
+#dayBuilder .day-card:nth-child(3){animation-delay:.1s}
+#dayBuilder .day-card:nth-child(4){animation-delay:.15s}
+#dayBuilder .day-card:nth-child(5){animation-delay:.2s}
+#dayBuilder .day-card:nth-child(6){animation-delay:.25s}
+.slot-row{animation:popIn .65s ease both}
+.task{animation:popIn .75s ease both;transition:background .5s,border-color .5s,transform .5s}
+.task:hover{transform:translateX(3px);border-color:#c8c8c8}
+.task-check{transition:background .5s,border-color .5s,transform .5s}
+.task-check:checked{animation:checkPop .55s ease}
+.task.done{animation:softPulse .5s ease}
+.progress-card{transition:transform .25s ease,box-shadow .25s ease}
+.progress-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px #00000012}
+.ring{transition:background 1s cubic-bezier(.2,.75,.25,1)}
+.week-day{transition:transform .2s,background .2s,border-color .2s}
+.week-day:hover{transform:translateY(-3px);border-color:#aaa}
+.week-day.active{box-shadow:inset 0 0 0 1px #777}
+.add-slot,.remove-slot{transition:transform .18s,background .18s,box-shadow .18s}
+.add-slot:hover{transform:translateY(-2px);background:#ededed;box-shadow:0 5px 12px #0000000c}
+.remove-slot:hover{transform:rotate(90deg) scale(1.08);background:#ddd}
+.name-input{transition:box-shadow .2s,border-color .2s,background .2s}
+.name-input:focus{box-shadow:0 0 0 4px #1111110c;border-color:#888;background:#fff}
+.toast{transition:opacity .25s,transform .25s}
+.toast.show{transform:translate(-50%,-6px)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+@media(max-width:850px){.builder-layout,.dashboard-grid{grid-template-columns:1fr}.builder-side{position:static;grid-template-columns:1fr 1fr}.right-column{grid-template-columns:1fr 1fr}.welcome-card{grid-template-columns:1fr}.welcome-art{min-height:220px;grid-row:1}.welcome-copy{padding:35px}.art-orb{width:155px;height:155px;font-size:72px}}
+@media(max-width:600px){.app{padding:17px 13px 35px}.topbar{margin-bottom:25px}.brandname{font-size:19px}.page-heading{align-items:start;flex-direction:column}.builder-side,.right-column{grid-template-columns:1fr}.slot-row{grid-template-columns:1fr 1fr 34px}.slot-row .activity{grid-column:1/3;grid-row:2}.slot-row .remove-slot{grid-column:3;grid-row:1}.progress-card{padding:12px;gap:9px}.ring{width:62px;height:62px}.progress-copy b{font-size:17px}.panel{padding:16px}.week-strip{gap:4px}.week-day{padding:9px 2px}.top-right .user-chip{display:none}.welcome-copy{padding:28px 23px}.welcome-art{min-height:185px}.welcome h1{font-size:36px}}
+
+/* MONOCHROME NIGHT THEME — inspired by the supplied finance-app reference */
+:root{
+ --bg:#08090c;--surface:#111318;--ink:#f7f7f8;--muted:#a1a3aa;--line:#292c33;
+ --purple:#f4f4f5;--purple2:#c9cbd0;--lav:#202228;--pink:#29252a;--peach:#292725;
+ --mint:#202722;--yellow:#292820;--shadow:0 22px 60px rgba(0,0,0,.38);--radius:22px
+}
+body{
+ color:var(--ink);
+ background:
+  radial-gradient(ellipse at 82% -8%,rgba(255,255,255,.20),transparent 34%),
+  radial-gradient(ellipse at 5% 18%,rgba(170,174,185,.13),transparent 30%),
+  linear-gradient(145deg,#24262c 0%,#101116 38%,#050609 78%,#000 100%);
+ background-attachment:fixed
+}
+.brandmark,.day-icon{background:linear-gradient(145deg,#343740,#17191f);color:#fff;border:1px solid #41444c}
+.brandtag,.subtle,.day-sub,.welcome p,.page-heading p,.side-card p,.task-info small,.progress-copy span,.progress-copy small{color:#a5a7af}
+.user-chip,.step-pill{background:linear-gradient(135deg,#202228,#111318);border-color:#383b43;color:#eee}
+.btn{background:linear-gradient(135deg,#fff,#d7d9dd);color:#090a0d;box-shadow:0 8px 24px #ffffff18}
+.btn:hover{filter:brightness(1.08)}
+.btn.light,.ghost{background:#17191f;color:#f2f2f4;border:1px solid #373a42}
+.welcome-card,.day-card,.side-card,.panel{background:linear-gradient(145deg,rgba(28,30,36,.97),rgba(12,13,17,.98));border-color:#30333b;box-shadow:var(--shadow)}
+.welcome-art{background:
+ radial-gradient(ellipse at 78% 10%,rgba(255,255,255,.25),transparent 34%),
+ radial-gradient(ellipse at 15% 75%,rgba(190,194,205,.12),transparent 35%),
+ linear-gradient(150deg,#34363d 0%,#17191f 48%,#07080b 100%)}
+.art-orb{background:linear-gradient(145deg,#33363e,#121419);box-shadow:0 22px 60px #0009;border:1px solid #ffffff24}
+.spark{color:#e5e6e9}
+.eyebrow{color:#d7d8dc}
+.name-label,.field label{color:#c6c7cc}
+.name-input,.slot-row input{background:#0c0e12;color:#f6f6f7;border-color:#343740}
+.name-input::placeholder,.slot-row input::placeholder{color:#777b84}
+.name-input:focus,.slot-row input:focus{outline:1px solid #e7e8eb}
+.day-card,.panel,.side-card{border-radius:22px}
+.add-slot{background:linear-gradient(135deg,#24262d,#15171c);border-color:#555963;color:#f2f2f4}
+.remove-slot{background:#30272b;color:#f0cbd4}
+.tip{background:linear-gradient(135deg,#292c31,#191b20);color:#d5d6da;border:1px solid #3b3e46}
+.mini-days span{background:#2a2d34;color:#f1f1f2}
+.progress-card,.progress-card.month{background:linear-gradient(135deg,#292c33,#17191f);border:1px solid #3a3d45}
+.ring{background:conic-gradient(#fff var(--progress,0%),#454850 0)}
+.month .ring{background:conic-gradient(#dfe1e5 var(--progress,0%),#454850 0)}
+.ring:before,.month .ring:before{background:#202228}
+.week-day{background:#17191f;border-color:#343740;color:#f4f4f5}
+.week-day.active{background:#30333b;border-color:#777b85}
+.week-day span{color:#a5a7af}
+.week-day i{background:#e8e9eb!important}
+.task{background:#17191f;border-color:#343740}
+.task.done{background:#1c2420;border-color:#3c5144}
+.task-check{border-color:#737780}
+.task-check:checked{background:#e6e7e9;border-color:#e6e7e9}
+.task-check:checked:after{color:#111}
+.task-tag{background:#30333b;color:#f1f1f2}
+.task.done .task-tag{background:#26372c;color:#c7e0ce}
+.bar{background:#343740}
+.bar i,.month .bar i{background:linear-gradient(90deg,#fff,#aeb2ba)}
+.date-controls button{background:#17191f;border-color:#373a42;color:#fff}
+.date-controls strong{color:#eee}
+.settings-row button{color:#e2e3e6}
+.empty-state{color:#a5a7af}
+.welcome h1,.page-heading h1,.panel-head h2,.side-card h3,.brandname{color:#f8f8f9}
+.welcome h1 span{color:#d4d5d9!important}
+.panel-head,.day-head{color:#f7f7f8}
+.task-info b{color:#f0f0f2}
+.progress-copy b{color:#fff}
+.month-summary .summary-line{color:#d4d5d9}
+.toast{background:#f2f2f3;color:#101115}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <div class="brand"><div class="brandmark">✿</div><div><div class="brandname">Life Tracker</div><div class="brandtag">your life, in rhythm</div></div></div>
+ <div class="top-right"><span class="user-chip hidden" id="userChip"></span><button class="btn light small hidden" id="editRoutineBtn">Edit routine</button></div>
+</header>
+
+<section id="welcomeScreen" class="welcome">
+ <div class="welcome-card">
+  <div class="welcome-copy">
+   <div class="eyebrow">A softer way to stay consistent</div>
+   <h1>Make space for<br>your <span style="color:var(--purple)">little wins.</span></h1>
+   <p>Your goals deserve a routine that feels like yours. Let's set up your week, one small step at a time.</p>
+   <label class="name-label" for="userName">WHAT SHOULD WE CALL YOU?</label>
+   <input class="name-input" id="userName" maxlength="32" placeholder="Your name..." autocomplete="given-name">
+   <button class="btn" id="beginBtn">Create my space&nbsp; →</button>
+  </div>
+  <div class="welcome-art"><span class="spark one">✦</span><span class="spark two">✧</span><span class="spark three">✿</span><div class="art-orb">🌷</div></div>
+ </div>
+</section>
+
+<section id="builderScreen" class="hidden">
+ <div class="page-heading"><div><div class="eyebrow">Step 02 · Build your week</div><h1>What does your week look like?</h1><p>Add the activities you want to make time for, Monday through Saturday.</p></div><span class="step-pill">Your routine · 6 days</span></div>
+ <div class="builder-layout">
+  <div class="builder-main" id="dayBuilder"></div>
+  <aside class="builder-side">
+   <div class="side-card"><h3>Your week, your way</h3><p>Build a routine that fits your real life. Add as many time slots as you need, and leave room for breaks.</p><div class="mini-days"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span></div><p>Sunday is your flexible rest or catch-up day.</p></div>
+   <div class="tip">✦ <b>A gentle reminder</b><br>Consistency is better than perfection. Start with a routine you can actually enjoy.</div>
+  </aside>
+ </div>
+ <div class="builder-footer"><button class="back-link" id="builderBack">← Back</button><button class="btn" id="saveRoutine">Save my weekly routine&nbsp; →</button></div>
+</section>
+
+<section id="dashboardScreen" class="hidden">
+ <div class="page-heading"><div><div class="eyebrow">Your personal dashboard</div><h1 id="helloTitle">Hey there, lovely!</h1><p>Every checked box is a little promise kept. Keep blooming.</p></div><span class="step-pill" id="todayLabel"></span></div>
+ <div class="dashboard-grid">
+  <div class="main-column">
+   <section class="panel">
+    <div class="panel-head"><h2>Your progress</h2><span class="subtle">A little adds up</span></div>
+    <div class="progress-cards">
+     <div class="progress-card"><div class="ring" id="weeklyRing"><strong id="weeklyPercent">0%</strong></div><div class="progress-copy"><span>This week</span><b id="weeklyCount">0 / 0</b><small>activities completed</small></div></div>
+     <div class="progress-card month"><div class="ring" id="monthlyRing"><strong id="monthlyPercent">0%</strong></div><div class="progress-copy"><span>This month</span><b id="monthlyCount">0 / 0</b><small>activities completed</small></div></div>
+    </div>
+   </section>
+   <section class="panel">
+    <div class="panel-head"><h2>Your weekly rhythm</h2><span class="subtle">Mon – Sat</span></div><div class="week-strip" id="weekStrip"></div>
+   </section>
+   <section class="panel">
+    <div class="panel-head"><div><h2 id="taskHeading">Today's activities</h2><div class="subtle" id="taskSub">Tick an activity when you've completed it</div></div><div class="date-controls"><button id="prevDay" aria-label="Previous day">‹</button><strong id="taskDate"></strong><button id="nextDay" aria-label="Next day">›</button></div></div>
+    <div class="task-list" id="taskList"></div>
+   </section>
+  </div>
+  <div class="right-column">
+   <section class="panel month-summary">
+    <div class="panel-head"><h2>Monthly overview</h2><span class="subtle" id="monthName"></span></div>
+    <div class="summary-line"><span>Activities completed</span><b id="monthDoneText">0 / 0</b></div><div class="bar"><i id="monthBar" style="width:0%"></i></div>
+    <div class="summary-line"><span>Days with a completed task</span><b id="activeDays">0</b></div>
+    <div class="summary-line"><span>Weekly routine slots</span><b id="routineSlots">0</b></div>
+   </section>
+   <section class="panel">
+    <div class="panel-head"><h2>Little reminder</h2><span>🌱</span></div>
+    <p style="font:500 17px/1.5 'Playfair Display',serif;margin:0;color:#444">“You don't have to bloom every day. Just keep showing up.”</p>
+   </section>
+   <section class="panel">
+    <div class="panel-head"><h2>Your space</h2></div>
+    <div class="settings-row"><span>Personalize your name</span><button id="changeName">Change</button></div>
+    <div class="settings-row"><span>Start over with a new routine</span><button id="resetRoutine">Reset routine</button></div>
+   </section>
+  </div>
+ </div>
+</section>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const dayNames=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const dayShort=['Mon','Tue','Wed','Thu','Fri','Sat'];
+const dayEmoji=['☀️','🌿','🌼','☁️','🌸','🌷'];
+const keyName='bloom_custom_name',keyRoutine='bloom_custom_routine',keyDone='bloom_custom_done';
+let userName=localStorage.getItem(keyName)||'';
+let routine=JSON.parse(localStorage.getItem(keyRoutine)||'null')||Object.fromEntries(dayNames.map(d=>[d,[]]));
+let completed=JSON.parse(localStorage.getItem(keyDone)||'{}');
+let selectedDate=new Date();selectedDate.setHours(0,0,0,0);
+let draft={};
+function saveAll(){localStorage.setItem(keyName,userName);localStorage.setItem(keyRoutine,JSON.stringify(routine));localStorage.setItem(keyDone,JSON.stringify(completed))}
+function show(screen){['welcomeScreen','builderScreen','dashboardScreen'].forEach(id=>$(id).classList.toggle('hidden',id!==screen));$('userChip').classList.toggle('hidden',!userName);$('editRoutineBtn').classList.toggle('hidden',screen!=='dashboardScreen');if(userName)$('userChip').textContent='✿ '+userName}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function uid(){return 'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2100)}
+function mondayIndex(date){return (date.getDay()+6)%7}
+function dateKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function weekStart(d){const x=new Date(d);x.setDate(x.getDate()-mondayIndex(x));x.setHours(0,0,0,0);return x}
+function weekDates(d){const start=weekStart(d);return Array.from({length:6},(_,i)=>{let x=new Date(start);x.setDate(start.getDate()+i);return x})}
+function dateLabel(d){return d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}
+function timeLabel(t){if(!t)return '';let [h,m]=t.split(':').map(Number);const ap=h>=12?'PM':'AM';return `${h%12||12}:${String(m).padStart(2,'0')} ${ap}`}
+function beginBuilder(){draft=JSON.parse(JSON.stringify(routine));renderBuilder();show('builderScreen')}
+function renderBuilder(){
+ $('dayBuilder').innerHTML=dayNames.map((day,i)=>`<article class="day-card"><div class="day-head"><div class="day-title"><span class="day-icon">${dayEmoji[i]}</span><div>${day}<div class="day-sub">${(draft[day]||[]).length} ${(draft[day]||[]).length===1?'time slot':'time slots'}</div></div></div><div class="slot-rows" id="rows-${i}">${(draft[day]||[]).map(slot=>slotMarkup(day,slot)).join('')}</div><button class="add-slot" data-add="${day}">＋ Add a slot</button></article>`).join('');
+}
+function slotMarkup(day,s){return `<div class="slot-row" data-slot="${s.id}"><input type="time" aria-label="Start time" value="${escapeHtml(s.start||'09:00')}" data-field="start"><input type="time" aria-label="End time" value="${escapeHtml(s.end||'10:00')}" data-field="end"><input class="activity" type="text" maxlength="70" placeholder="Activity (e.g. Maths practice)" value="${escapeHtml(s.activity||'')}" data-field="activity"><button class="remove-slot" type="button" data-remove="${s.id}" data-day="${day}" aria-label="Remove slot">×</button></div>`}
+function addSlot(day){draft[day]=draft[day]||[];draft[day].push({id:uid(),start:'09:00',end:'10:00',activity:''});renderBuilder();const row=$(`rows-${dayNames.indexOf(day)}`).lastElementChild;row.querySelector('.activity').focus()}
+$('dayBuilder').addEventListener('click',e=>{const add=e.target.closest('[data-add]'),remove=e.target.closest('[data-remove]');if(add)addSlot(add.dataset.add);if(remove){const day=remove.dataset.day;draft[day]=draft[day].filter(s=>s.id!==remove.dataset.remove);renderBuilder()}});
+$('dayBuilder').addEventListener('change',e=>{const row=e.target.closest('.slot-row');if(!row)return;const day=dayNames.find(d=>draft[d].some(s=>s.id===row.dataset.slot));if(day){const s=draft[day].find(x=>x.id===row.dataset.slot);s[e.target.dataset.field]=e.target.value}});
+$('dayBuilder').addEventListener('input',e=>{if(e.target.dataset.field==='activity'){$('dayBuilder').querySelectorAll('.day-card').forEach((card,i)=>{const day=dayNames[i],row=e.target.closest('.slot-row');if(row&&draft[day]){const s=draft[day].find(x=>x.id===row.dataset.slot);if(s)s.activity=e.target.value}})}});
+function validDraft(){for(const day of dayNames){for(const s of draft[day]||[]){if(!s.activity.trim()){toast(`Add an activity for ${day}, or remove the empty slot.`);return false}if(s.end<=s.start){toast(`Check the time range on ${day}.`);return false}}}return true}
+$('beginBtn').onclick=()=>{const name=$('userName').value.trim();if(!name){toast('Please enter your name first ✿');$('userName').focus();return}userName=name;saveAll();beginBuilder()};
+$('userName').addEventListener('keydown',e=>{if(e.key==='Enter')$('beginBtn').click()});
+$('saveRoutine').onclick=()=>{if(!validDraft())return;routine=JSON.parse(JSON.stringify(draft));saveAll();selectedDate=new Date();selectedDate.setHours(0,0,0,0);show('dashboardScreen');renderDashboard();toast('Your weekly routine is saved. Let’s bloom! ✿')};
+$('builderBack').onclick=()=>{if(userName){show('welcomeScreen')}else show('welcomeScreen')};
+$('editRoutineBtn').onclick=beginBuilder;
+function activitiesFor(date){const idx=mondayIndex(date);if(idx>5)return [];return routine[dayNames[idx]]||[]}
+function activityId(date,slot){return `${dateKey(date)}_${slot.id}`}
+function allDatesInMonth(date){const y=date.getFullYear(),m=date.getMonth(),n=new Date(y,m+1,0).getDate();return Array.from({length:n},(_,i)=>new Date(y,m,i+1))}
+function getStats(dates){let total=0,done=0;const active=new Set();for(const d of dates){for(const s of activitiesFor(d)){total++;if(completed[activityId(d,s)]){done++;active.add(dateKey(d))}}}return {total,done,active}}
+function setRing(id,pct){$(id).style.setProperty('--progress',`${pct}%`)}
+function renderDashboard(){
+ const now=new Date();$('helloTitle').textContent=`Hey, ${userName}! ✨`;$('todayLabel').textContent=now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+ const today=activitiesFor(selectedDate);$('taskHeading').textContent=`${selectedDate.toDateString()===now.toDateString()?'Today':selectedDate.toLocaleDateString(undefined,{weekday:'long'})}'s activities`;$('taskSub').textContent='Tick an activity when you’ve completed it';$('taskDate').textContent=dateLabel(selectedDate);
+ const monthDates=allDatesInMonth(now),wk=weekDates(now),ws=getStats(wk),ms=getStats(monthDates),wp=ws.total?Math.round(ws.done/ws.total*100):0,mp=ms.total?Math.round(ms.done/ms.total*100):0;
+ $('weeklyPercent').textContent=wp+'%';$('weeklyCount').textContent=`${ws.done} / ${ws.total}`;setRing('weeklyRing',wp);
+ $('monthlyPercent').textContent=mp+'%';$('monthlyCount').textContent=`${ms.done} / ${ms.total}`;setRing('monthlyRing',mp);
+ $('monthName').textContent=now.toLocaleDateString(undefined,{month:'long'});$('monthDoneText').textContent=`${ms.done} / ${ms.total}`;$('monthBar').style.width=mp+'%';$('activeDays').textContent=ms.active.size;$('routineSlots').textContent=dayNames.reduce((n,d)=>n+(routine[d]||[]).length,0);
+ $('weekStrip').innerHTML=wk.map((d,i)=>{const stats=getStats([d]),isSel=dateKey(d)===dateKey(selectedDate);return `<button class="week-day ${isSel?'active':''}" data-date="${dateKey(d)}"><b>${dayShort[i]}</b><span>${d.getDate()}</span>${stats.total?`<i style="background:${stats.done===stats.total?'#83a88e':'#a18cbd'}"></i>`:'<i style="background:#eee8f3"></i>'}</button>`}).join('');
+ renderTasks();
+}
+function renderTasks(){
+ const tasks=activitiesFor(selectedDate);$('taskDate').textContent=dateLabel(selectedDate);
+ $('taskHeading').textContent=`${selectedDate.toLocaleDateString(undefined,{weekday:'long'})}'s activities`;
+ if(!tasks.length){$('taskList').innerHTML='<div class="empty-state"><span>🌿</span>No activities planned for this day.<br>Enjoy your rest day or edit your weekly routine.</div>';return}
+ $('taskList').innerHTML=[...tasks].sort((a,b)=>a.start.localeCompare(b.start)).map(s=>{const id=activityId(selectedDate,s),isDone=!!completed[id];return `<label class="task ${isDone?'done':''}"><input class="task-check" type="checkbox" data-task="${id}" ${isDone?'checked':''}><span class="task-info"><b>${escapeHtml(s.activity)}</b><small>${timeLabel(s.start)} – ${timeLabel(s.end)}</small></span><span class="task-tag">${isDone?'DONE':'TO DO'}</span></label>`}).join('');
+}
+$('weekStrip').addEventListener('click',e=>{const b=e.target.closest('[data-date]');if(!b)return;selectedDate=new Date(b.dataset.date+'T12:00:00');renderDashboard()});
+$('taskList').addEventListener('change',e=>{if(!e.target.matches('[data-task]'))return;completed[e.target.dataset.task]=e.target.checked;saveAll();renderDashboard()});
+$('prevDay').onclick=()=>{selectedDate.setDate(selectedDate.getDate()-1);renderDashboard()};
+$('nextDay').onclick=()=>{selectedDate.setDate(selectedDate.getDate()+1);renderDashboard()};
+$('changeName').onclick=()=>{const next=prompt('What name would you like us to use?',userName);if(next&&next.trim()){userName=next.trim().slice(0,32);saveAll();renderDashboard();$('userChip').textContent='✿ '+userName}};
+$('resetRoutine').onclick=()=>{if(confirm('Clear your weekly routine? Your saved completion history will remain.')){routine=Object.fromEntries(dayNames.map(d=>[d,[]]));saveAll();beginBuilder()}};
+if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+if(userName){show('dashboardScreen');renderDashboard()}else show('welcomeScreen');
+</script>
+</body>
+</html>
