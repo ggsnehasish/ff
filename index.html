@@ -219,7 +219,6 @@ body{
   font-size:10px;
   letter-spacing:1px;
 }
-
 </style>
 </head>
 <body>
@@ -323,6 +322,29 @@ body{
 </div>
 <div class="toast" id="toast"></div>
 <script>
+ const ADMIN_PASSWORD = "adminofweb";
+
+function unlockAdmin(){
+  const entered = $("adminPassword").value;
+
+  if(entered === ADMIN_PASSWORD){
+    $("loginScreen").classList.add("hidden");
+    $("adminPassword").value = "";
+    $("loginError").textContent = "";
+  } else {
+    $("loginError").textContent =
+      "Access denied! Incorrect password.";
+    $("adminPassword").value = "";
+    $("adminPassword").focus();
+  }
+}
+
+$("loginButton").addEventListener("click",unlockAdmin);
+
+$("adminPassword").addEventListener("keydown",e=>{
+  if(e.key === "Enter") unlockAdmin();
+});
+
 const $=id=>document.getElementById(id);
 const dayNames=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const dayShort=['Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -387,7 +409,7 @@ $('nextDay').onclick=()=>{selectedDate.setDate(selectedDate.getDate()+1);renderD
 $('changeName').onclick=()=>{const next=prompt('What name would you like us to use?',userName);if(next&&next.trim()){userName=next.trim().slice(0,32);saveAll();renderDashboard();$('userChip').textContent='✿ '+userName}};
 $('resetRoutine').onclick=()=>{if(confirm('Clear your weekly routine? Your saved completion history will remain.')){routine=Object.fromEntries(dayNames.map(d=>[d,[]]));saveAll();beginBuilder()}};
 if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-if(userName){show('dashboardScreen');renderDashboard()}else show('welcomeScreen');
+show('welcomeScreen');
 </script>
 </body>
 </html>
